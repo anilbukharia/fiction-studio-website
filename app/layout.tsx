@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: "FICTION STUDIO — Anil Bukharia | Creative Studio & Digital Experiences",
   description:
     "Turning imagination into visual reality. VFX, Video Editing, AI Videography, Home Design, App & Web Development by Anil Bukharia, Odisha, India.",
+  verification: {
+    google: "f67HHidR72CC3BjfmCtdjJhuZazljmETUQ6inncytxg",
+  },
 };
 
 export default function RootLayout({
