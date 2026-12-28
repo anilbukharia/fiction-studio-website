@@ -529,9 +529,19 @@ function AdminWorkspace({
               <X size={20} />
             </button>
           </div>
-          <p className="text-[11px] font-semibold text-white/60 mb-5 pl-0.5">
+          <p className="text-[11px] font-semibold text-white/60 mb-4 pl-0.5">
             Admin Dashboard
           </p>
+
+          {/* Mobile-only View Website / Return link inside sidebar drawer */}
+          <Link
+            href="/"
+            onClick={() => setSidebarOpen(false)}
+            className="lg:hidden mb-4 w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 text-white text-[13px] font-semibold transition-colors"
+          >
+            View Website
+            <ArrowUpRight size={15} />
+          </Link>
 
           <nav className="space-y-1">
             {SIDEBAR_ITEMS.map((item) => {
@@ -658,9 +668,12 @@ function AdminWorkspace({
             </button>
             <Link
               href="/"
-              className="btn-purple text-white text-[12.5px] font-semibold px-4 py-2 rounded-full hidden sm:inline-flex items-center gap-1.5"
+              aria-label="View Website"
+              title="View Website"
+              className="btn-purple text-white text-[12px] sm:text-[12.5px] font-semibold px-3 sm:px-4 py-2 rounded-full inline-flex items-center gap-1 sm:gap-1.5 shrink-0"
             >
-              View Website
+              <span className="hidden sm:inline">View Website</span>
+              <span className="sm:hidden">Site</span>
               <ArrowUpRight size={14} />
             </Link>
             <button

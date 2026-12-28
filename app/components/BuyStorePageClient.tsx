@@ -191,14 +191,16 @@ export function BuyStorePageClient() {
 
   const buildOrderWhatsApp = (item: SourceCodeItem) => {
     const text = [
-      `Hi Anil, I want to buy from Fiction Studio Store:`,
+      "Hello Fiction Studio! 👋",
+      "",
+      "I would like to purchase the following product:",
       "",
       `Product: ${item.title}`,
-      `Group: ${item.category}${item.software ? ` (${item.software})` : ""}`,
       `Price: ${item.price}`,
-      `Delivery: ${item.deliveryType}`,
       "",
-      `Please share payment details so I can receive the Google Drive / GitHub link.`,
+      "Please share the payment details (UPI ID / QR Code) so I can complete the payment.",
+      "",
+      "Thank you!",
     ].join("\n");
     return `https://wa.me/91${waDigits}?text=${encodeURIComponent(text)}`;
   };

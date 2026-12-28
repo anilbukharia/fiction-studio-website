@@ -18,16 +18,20 @@ import {
   Home,
   Smartphone,
   Monitor,
+  Instagram,
 } from "lucide-react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { QuoteModal } from "./QuoteModal";
+import { InstagramEmbed } from "./InstagramEmbed";
 import { useSiteContent } from "../context/SiteContentContext";
 import {
   PORTFOLIO_CATEGORIES,
   PortfolioCategory,
   PortfolioWorkItem,
 } from "../data/defaultSiteContent";
+import { parseVideoUrl } from "@/lib/videoUrl";
+import { safeHref } from "@/lib/safeUrl";
 
 type PortfolioFilter = "All" | PortfolioCategory;
 
@@ -76,6 +80,13 @@ export function PortfolioPageClient() {
       ? PORTFOLIO_WORKS
       : PORTFOLIO_WORKS.filter((item) => item.category === activeFilter);
 
+  const selectedEmbedId = getYouTubeEmbedId(selectedWork?.youtubeUrl);
+  const selectedParsedVideo = parseVideoUrl(selectedWork?.youtubeUrl);
+  const selectedIsInstagram = selectedParsedVideo?.platform === "instagram";
+  const selectedExternalUrl = selectedWork?.youtubeUrl?.trim()
+    ? safeHref(selectedWork.youtubeUrl, "")
+    : "";
+
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <SiteHeader onOpenQuote={handleOpenQuote} activePage="portfolio" />
@@ -96,7 +107,7 @@ export function PortfolioPageClient() {
                   Our Portfolio
                 </p>
                 <h1 className="text-[36px] sm:text-[44px] lg:text-[50px] font-extrabold tracking-[-0.035em] text-[#15111E] leading-[1.05]">
-                  Selected{" "}
+                  Completed{" "}
                   <span className="bg-gradient-to-r from-[#8E2BFF] via-[#7016D4] to-[#560EB0] bg-clip-text text-transparent">
                     Works
                   </span>
@@ -162,7 +173,7 @@ export function PortfolioPageClient() {
             </div>
 
             {/* Category Filter Bar Below Both Hero Columns */}
-            <div className="mt-7 lg:mt-8 -mx-5 px-5 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible pb-1.5 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="mt-7 lg:mt-8 -mx-5 px-5 sm:mx-0 sm:px-0 pt-1 pb-2 sm:py-0 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {FILTERS.map((filter) => {
                 const isActive = activeFilter === filter;
                 const meta = FILTER_META[filter];
@@ -179,8 +190,8 @@ export function PortfolioPageClient() {
                     onClick={() => setActiveFilter(filter)}
                     className={`shrink-0 h-[38px] sm:h-[40px] px-3.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap inline-flex items-center gap-2 transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "btn-purple text-white shadow-[0_8px_20px_rgba(112,22,212,0.28)]"
-                        : "bg-white text-[#1E162B] border border-[#E5DDF1] hover:border-[#B68CE6] hover:text-[#7016D4]"
+                        ? "btn-purple text-white max-sm:!shadow-none sm:shadow-[0_8px_20px_rgba(112,22,212,0.28)]"
+                        : "bg-white text-[#1E162B] border border-[#E5DDF1] shadow-none hover:border-[#B68CE6] hover:text-[#7016D4]"
                     }`}
                   >
                     {Icon && (
@@ -229,47 +240,71 @@ export function PortfolioPageClient() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {filteredWorks.map((work) => (
-              <button
-                type="button"
-                key={work.id}
-                onClick={() => setSelectedWork(work)}
-                className="group text-left focus:outline-none cursor-pointer"
-              >
-                <div className="relative aspect-[16/10] rounded-[18px] overflow-hidden bg-[#1D1529] shadow-[0_12px_28px_rgba(32,12,56,0.12)]">
-                  <img
-                    src={work.image}
-                    alt={work.title}
-                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                      work.objectPosition || "object-center"
-                    }`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              {filteredWorks.map((work) => {
+                const parsedVideo = parseVideoUrl(work.youtubeUrl);
+                const isIg = parsedVideo?.platform === "instagram";
+                const externalUrl = work.youtubeUrl?.trim()
+                  ? safeHref(work.youtubeUrl, "")
+                  : "";
+                return (
+                  <div key={work.id} className="flex flex-col">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedWork(work)}
+                      className="group text-left focus:outline-none cursor-pointer"
+                    >
+                      <div className="relative aspect-[16/10] rounded-[18px] overflow-hidden bg-[#1D1529] shadow-[0_12px_28px_rgba(32,12,56,0.12)]">
+                        <img
+                          src={work.image}
+                          alt={work.title}
+                          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                            work.objectPosition || "object-center"
+                          }`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
-                  <span className="absolute left-3 bottom-3 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/60 text-white flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#7016D4]">
-                    <Play size={14} fill="currentColor" className="ml-0.5" />
-                  </span>
+                        <span className="absolute left-3 bottom-3 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/60 text-white flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#7016D4]">
+                          {isIg ? (
+                            <Instagram size={15} />
+                          ) : (
+                            <Play size={14} fill="currentColor" className="ml-0.5" />
+                          )}
+                        </span>
 
-                  <span className="absolute right-3 bottom-3 px-2.5 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white text-[11px] font-semibold">
-                    {work.duration}
-                  </span>
-                </div>
+                        <span className="absolute right-3 bottom-3 px-2.5 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white text-[11px] font-semibold">
+                          {work.duration}
+                        </span>
+                      </div>
 
-                <div className="mt-3 flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h2 className="text-[15.5px] font-extrabold text-[#15111E] group-hover:text-[#7016D4] transition-colors truncate">
-                      {work.title}
-                    </h2>
-                    <p className="text-[12.5px] font-medium text-[#6B6378] mt-0.5">
-                      {work.subtitle}
-                    </p>
+                      <div className="mt-3 flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h2 className="text-[15.5px] font-extrabold text-[#15111E] group-hover:text-[#7016D4] transition-colors truncate">
+                            {work.title}
+                          </h2>
+                          <p className="text-[12.5px] font-medium text-[#6B6378] mt-0.5">
+                            {work.subtitle}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5EFFC] text-[#6614C4] mt-0.5">
+                          {work.category}
+                        </span>
+                      </div>
+                    </button>
+
+                    {externalUrl && (
+                      <a
+                        href={externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-[#7016D4] hover:text-[#4E0D99] hover:underline w-fit"
+                      >
+                        Visit Link
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </div>
-                  <span className="shrink-0 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5EFFC] text-[#6614C4] mt-0.5">
-                    {work.category}
-                  </span>
-                </div>
-              </button>
-              ))}
+                );
+              })}
             </div>
           )}
 
@@ -314,17 +349,27 @@ export function PortfolioPageClient() {
           onClick={() => setSelectedWork(null)}
         >
           <div
-            className="w-full max-w-2xl bg-white rounded-[26px] overflow-hidden shadow-[0_30px_80px_rgba(12,4,28,0.45)] animate-modal-in"
+            className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white rounded-[26px] shadow-[0_30px_80px_rgba(12,4,28,0.45)] animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] bg-[#160F24]">
-              {getYouTubeEmbedId(selectedWork.youtubeUrl) ? (
+            <div
+              className={`relative bg-[#160F24] ${
+                selectedIsInstagram ? "w-full" : "aspect-[16/9]"
+              }`}
+            >
+              {selectedEmbedId ? (
                 <iframe
-                  src={`https://www.youtube.com/embed/${getYouTubeEmbedId(selectedWork.youtubeUrl)}?autoplay=1&rel=0`}
+                  src={`https://www.youtube.com/embed/${selectedEmbedId}?autoplay=1&rel=0`}
                   title={selectedWork.title}
                   className="w-full h-full border-0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
+                />
+              ) : selectedIsInstagram && selectedParsedVideo ? (
+                <InstagramEmbed
+                  url={selectedParsedVideo.canonicalUrl}
+                  title={selectedWork.title}
+                  fallbackImage={selectedWork.image}
                 />
               ) : (
                 <>
@@ -355,13 +400,32 @@ export function PortfolioPageClient() {
                 type="button"
                 onClick={() => setSelectedWork(null)}
                 aria-label="Close preview"
-                className="absolute right-4 top-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/85 transition-colors cursor-pointer z-10"
+                className="absolute right-4 top-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/85 transition-colors cursor-pointer z-20"
               >
                 <X size={18} />
               </button>
             </div>
 
             <div className="p-6">
+              {(selectedEmbedId || selectedIsInstagram) && (
+                <div className="mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F5EFFC] text-[#7016D4] mb-1.5">
+                    {selectedIsInstagram ? (
+                      <Instagram size={11} />
+                    ) : (
+                      <Sparkles size={11} />
+                    )}
+                    {selectedWork.category}
+                  </span>
+                  <h3 className="text-[20px] sm:text-[24px] font-extrabold text-[#15111E] leading-tight">
+                    {selectedWork.title}
+                  </h3>
+                  <p className="text-[13px] text-[#6B6378]">
+                    {selectedWork.subtitle}
+                  </p>
+                </div>
+              )}
+
               <p className="text-[14px] leading-[1.7] text-[#4C4458]">
                 {selectedWork.description}
               </p>
@@ -382,6 +446,17 @@ export function PortfolioPageClient() {
               </div>
 
               <div className="flex flex-wrap items-center justify-end gap-3 mt-6 pt-5 border-t border-[#EFEAF6]">
+                {selectedExternalUrl && (
+                  <a
+                    href={selectedExternalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline px-4 py-2.5 rounded-full text-[13px] font-semibold text-[#7016D4] inline-flex items-center gap-1.5 mr-auto"
+                  >
+                    {selectedIsInstagram ? "Open on Instagram" : "Visit Link"}
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => setSelectedWork(null)}
