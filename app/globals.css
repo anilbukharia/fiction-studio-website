@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-signature: var(--font-signature), "Allura", cursive;
+  --color-brand: #7016D4;
+  --color-brand-light: #9E3CFF;
+  --color-brand-dark: #4E0AA0;
+  --color-ink: #15111E;
+  --color-muted: #665E73;
+  --color-surface-soft: #F7F3FC;
+  --color-line: #EBE5F2;
+}
+
+:root {
+  --ink: #15111e;
+  --muted: #665e73;
+  --purple: #7016d4;
+  --purple-bright: #9e3cff;
+  --line: #ebe5f2;
+  --soft: #f7f3fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Primary purple gradient pill button with ambient glow */
+.btn-purple {
+  background: linear-gradient(125deg, #9c38ff 0%, #7016d4 58%, #520ba8 100%);
+  box-shadow: 0 12px 26px rgba(112, 22, 212, 0.34), 0 4px 10px rgba(78, 10, 160, 0.2);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-purple:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(112, 22, 212, 0.44), 0 6px 14px rgba(78, 10, 160, 0.24);
+  filter: brightness(1.04);
+}
+
+.btn-purple:active {
+  transform: translateY(0px);
+}
+
+/* Soft white elevated outline button */
+.btn-outline {
+  background: #ffffff;
+  border: 1px solid #dfd6ec;
+  box-shadow: 0 4px 14px rgba(34, 16, 56, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: #bfa2e4;
+  color: #6b14cc;
+  box-shadow: 0 10px 22px rgba(112, 22, 212, 0.12);
+}
+
+/* Hero portrait ambient radial glow */
+.hero-ambient {
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 45%, rgba(168, 92, 255, 0.24) 0%, rgba(168, 92, 255, 0.09) 42%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(ellipse 40% 42% at 15% 75%, rgba(188, 132, 255, 0.12) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* Hero portrait bottom fade so it merges seamlessly into white */
+.portrait-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+}
+
+/* Soft lavender floating shadow for cards */
+.card-shadow {
+  box-shadow: 0 14px 38px rgba(49, 20, 84, 0.065), 0 2px 6px rgba(49, 20, 84, 0.03);
+}
+
+.card-shadow-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.card-shadow-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px rgba(102, 28, 186, 0.14), 0 4px 12px rgba(49, 20, 84, 0.06);
+}
+
+/* Service poster dark bottom gradient */
+.service-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 12, 26, 0.05) 0%,
+    rgba(24, 14, 42, 0.36) 44%,
+    rgba(30, 14, 58, 0.86) 76%,
+    rgba(42, 16, 82, 0.96) 100%
+  );
+}
+
+/* Slight color tint variation per service card */
+.service-scrim-edit {
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 10, 10, 0.06) 0%,
+    rgba(42, 16, 22, 0.38) 44%,
+    rgba(64, 22, 54, 0.86) 76%,
+    rgba(68, 22, 82, 0.96) 100%
+  );
+}
+
+.service-scrim-ai {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 16, 30, 0.06) 0%,
+    rgba(18, 28, 56, 0.38) 44%,
+    rgba(24, 24, 62, 0.88) 76%,
+    rgba(34, 24, 78, 0.96) 100%
+  );
+}
+
+.service-scrim-home {
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 18, 14, 0.04) 0%,
+    rgba(36, 28, 24, 0.35) 45%,
+    rgba(32, 24, 38, 0.86) 78%,
+    rgba(38, 24, 54, 0.96) 100%
+  );
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft fade-in transition */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
